@@ -1,0 +1,26 @@
+{
+  "name": "hotel-digital-twin",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n SERVER,GUEST,KDS,DASH -c cyan,green,yellow,magenta \"npm run server\" \"npm run guest-app\" \"npm run kds\" \"npm run dashboard\"",
+    "server": "cd server && npm run dev",
+    "guest-app": "cd client/guest-app && npm start",
+    "kds": "cd client/kds && npm start",
+    "dashboard": "cd client/dashboard && npm start",
+    "build": "node build.js",
+    "start": "cross-env NODE_ENV=production node server/src/app.js",
+    "install:all": "npm i --prefix server && npm i --prefix client/guest-app && npm i --prefix client/kds && npm i --prefix client/dashboard",
+    "migrate": "node server/scripts/migrate.js",
+    "seed": "node server/scripts/seed.js",
+    "demo": "node server/scripts/demo.js",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "cross-env": "^10.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.0"
+  }
+}
