@@ -80,12 +80,28 @@ export default function DashboardApp() {
   const activeOrders = orders.filter((o) => ['pending', 'preparing', 'ready'].includes(o.status)).length;
 
   return (
-    <div className="min-h-screen bg-slate-900 p-6">
+    <div
+      className="min-h-screen p-3 md:p-6"
+      style={{
+        backgroundImage: 'url(/hotel-bg.jpg)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+    >
+      {/* Dark overlay for readability */}
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(15, 23, 42, 0.82)',
+          zIndex: 0,
+        }}
+      />
+      <div style={{ position: 'relative', zIndex: 1 }}>
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-black text-white">Hotel Digital Twin</h1>
-          <p className="text-slate-500 text-sm mt-0.5">Executive Dashboard</p>
+          <img src="/turyaa-logo.png" alt="Turyaa Chennai" className="h-16 w-auto" />
         </div>
         <div className="text-right">
           <p className="text-slate-400 text-xs">Last update</p>
@@ -94,7 +110,7 @@ export default function DashboardApp() {
       </div>
 
       {/* Stats row */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <StatCard
           label="Occupancy"
           value={`${occupancy}%`}
@@ -121,8 +137,8 @@ export default function DashboardApp() {
       </div>
 
       {/* Main grid */}
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="md:col-span-2">
           <OccupancyMap rooms={rooms} />
         </div>
         <div className="flex flex-col gap-6">
@@ -132,6 +148,7 @@ export default function DashboardApp() {
 
       <div className="mt-6">
         <OrderPipeline orders={orders} />
+      </div>
       </div>
     </div>
   );

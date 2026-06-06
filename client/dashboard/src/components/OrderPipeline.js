@@ -16,7 +16,7 @@ export default function OrderPipeline({ orders }) {
   return (
     <div className="bg-slate-800 rounded-xl p-5 border border-slate-700">
       <h2 className="text-white font-bold text-lg mb-4">Active Orders</h2>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {Object.entries(cols).map(([status, colOrders]) => (
           <div key={status}>
             <p className={`text-xs font-bold uppercase mb-2 ${
